@@ -1,0 +1,107 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coopera — Anonymous Help</title>
+<link rel="icon" id="fav">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&display=swap">
+<style>
+:root{--bg:#f2f5ef;--card:#fff;--ink:#17291f;--soft:#56685c;--lime:#c8f250;--line:#dde5d8}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font:300 18px/1.75 'Readex Pro',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.w{max-width:860px;margin:auto;padding:0 22px}
+header .w,footer .w{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-block:28px}
+.logo{display:flex;gap:12px;align-items:center;font-weight:600;font-size:14px;direction:ltr}.logo svg{width:46px;height:46px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:16px;min-height:52px;padding:10px 20px}
+button{cursor:pointer;border-radius:99px;transition:transform .25s,background .25s}button:hover{transform:translateY(-2px)}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.p,button[aria-current=page]{background:var(--lime);border-color:var(--lime);font-weight:400}
+h1{font-size:clamp(34px,7vw,62px);line-height:1.25;font-weight:600;max-width:13em;margin:56px 0 20px}
+.sub{color:var(--soft);max-width:34em;margin-bottom:32px}
+h2{font-size:26px;margin:80px 0 24px}
+article,form{background:var(--card);border-radius:32px;padding:clamp(24px,5vw,44px);margin-bottom:28px}
+article p{font-size:21px;white-space:pre-wrap;overflow-wrap:anywhere;margin-block:14px 26px}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;font-size:15px;color:var(--soft)}
+.tag{background:var(--bg);border-radius:99px;padding:4px 16px}.open{background:var(--lime);color:var(--ink)}
+form{display:grid;gap:18px}article form{padding:22px 0 0;margin:0}textarea{width:100%;min-height:150px;resize:vertical}
+.code{direction:ltr;text-align:center;font-size:clamp(22px,6vw,34px);font-weight:600;background:var(--lime);border-radius:20px;padding:20px;user-select:all}
+blockquote{background:var(--bg);border-radius:20px;padding:18px 24px;margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.in{animation:in .45s ease}@keyframes in{from{opacity:0;transform:translateY(10px)}}
+footer{margin-top:100px;background:var(--ink);color:var(--bg)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="w"><div class="logo"></div><nav></nav></div></header>
+<main class="w"></main>
+<footer><div class="w"><div class="logo"></div><span id="foot"></span></div></footer>
+<script>
+const mark='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#c8f250"/><path d="M8 12h22a4 4 0 014 4v10a4 4 0 01-4 4H17l-7 6v-6H8a3 3 0 01-3-3V15a3 3 0 013-3z" fill="#17291f"/><path d="M19 21h20a4 4 0 014 4v8a4 4 0 01-4 4h-1v5l-7-5H19a4 4 0 01-4-4v-8a4 4 0 014-4z" fill="#fff" stroke="#17291f" stroke-width="2"/><g fill="#c8f250" stroke="#17291f" stroke-width="1"><circle cx="22" cy="29" r="2.5"/><circle cx="29" cy="29" r="2.5"/><circle cx="36" cy="29" r="2.5"/></g></svg>';
+fav.href='data:image/svg+xml,'+encodeURIComponent(mark);
+const T={en:{feed:'Problems',new:'Post a problem',mine:'My Problems',h:'Say what’s heavy. Someone may know a way through.',sub:'No account, no name. Replies go only to whoever holds the problem’s private code.',all:'All categories',open:'Open',closed:'Closed',n:'replies',reply:'Offer a solution',send:'Send reply',sent:'Reply sent. Only the problem’s owner can read it.',ph:'Describe the problem. Leave out names and contact details.',rph:'Write your solution',post:'Post problem',saved:'Posted. Keep this private code: it is the only way to read your replies, and it can’t be recovered. It is also saved on this device.',copy:'Copy code',code:'Private code (CP-XXXX-XXXXXX)',show:'Show replies',none:'No replies yet.',empty:'No problems here yet. Post the first one.',forget:'Remove from this device',foot:'No login. No names. Anyone can read problems, so share nothing identifying.',invalid:'Write between 3 characters and the limit.',missing:'No problem matches that code.',full:'This problem already has 10 replies and is closed.',err:'That didn’t go through. Try again.',work:'Work',study:'Study',family:'Family',health:'Health',money:'Money',tech:'Tech',feelings:'Feelings',other:'Other'},
+ar:{feed:'المشكلات',new:'انشر مشكلة',mine:'مشكلاتي',h:'قل ما يثقلك، فقد يعرف أحدهم طريقاً للحل.',sub:'بلا حساب وبلا اسم. الردود تصل فقط لمن يملك الرمز الخاص بالمشكلة.',all:'كل التصنيفات',open:'مفتوحة',closed:'مغلقة',n:'الردود',reply:'اقترح حلاً',send:'أرسل الرد',sent:'أُرسل الرد. لن يقرأه إلا صاحب المشكلة.',ph:'صف المشكلة دون أسماء أو وسائل تواصل.',rph:'اكتب الحل',post:'انشر المشكلة',saved:'نُشرت. احتفظ بهذا الرمز الخاص: هو الطريقة الوحيدة لقراءة الردود ولا يمكن استعادته. حُفظ أيضاً على هذا الجهاز.',copy:'انسخ الرمز',code:'الرمز الخاص (CP-XXXX-XXXXXX)',show:'اعرض الردود',none:'لا توجد ردود بعد.',empty:'لا توجد مشكلات بعد. انشر أول مشكلة.',forget:'احذف من هذا الجهاز',foot:'بلا تسجيل وبلا أسماء. المشكلات يقرؤها الجميع، فلا تكتب ما يعرّف بك.',invalid:'اكتب 3 أحرف على الأقل دون تجاوز الحد.',missing:'لا توجد مشكلة بهذا الرمز.',full:'وصلت هذه المشكلة إلى 10 ردود وأُغلقت.',err:'تعذّر الإرسال. حاول مرة أخرى.',work:'العمل',study:'الدراسة',family:'الأسرة',health:'الصحة',money:'المال',tech:'التقنية',feelings:'المشاعر',other:'أخرى'}};
+const C=['work','study','family','health','money','tech','feelings','other'],$=s=>document.querySelector(s),main=$('main');
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage[k]);localStorage[k]=JSON.stringify(v)}catch{}};
+let lang=store('lang')||(navigator.language.startsWith('ar')?'ar':'en'),page=location.hash.slice(1)||'feed',filter='',t,list=[];
+function el(tag,props={},...kids){const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e}
+const RND='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',CATS=['work','study','family','health','money','tech','feelings','other'],DB='coopera.db';
+const rnd=n=>Array.from({length:n},()=>RND[Math.floor(Math.random()*RND.length)]).join('');
+const uid=()=>crypto.randomUUID?crypto.randomUUID():'p'+Date.now().toString(36)+Math.random().toString(36).slice(2);
+const sha=async s=>{try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch{return s}};
+const clean=(s,max)=>typeof s==='string'&&s.trim().length>=3&&s.trim().length<=max?s.trim():null;
+const view=p=>({id:p.id,text:p.text,cat:p.cat,count:p.replies.length,open:p.replies.length<10});
+const readDB=()=>{try{const v=JSON.parse(localStorage[DB]);return Array.isArray(v)?v:[]}catch{return[]}};
+const writeDB=l=>{localStorage[DB]=JSON.stringify(l)};
+const local=async b=>{try{
+  if(!b)return{problems:readDB().map(view).reverse()};
+  if(b.action==='post'){
+    const text=clean(b.text,1000);if(!text||!CATS.includes(b.cat))return{error:'invalid',status:400};
+    const code=`CP-${rnd(4)}-${rnd(6)}`,p={id:uid(),h:await sha(code),text,cat:b.cat,replies:[]};
+    const l=readDB();l.push(p);writeDB(l);return{code,status:201};
+  }
+  if(b.action==='reply'){
+    const text=clean(b.text,1500);if(!text)return{error:'invalid',status:400};
+    const l=readDB(),p=l.find(x=>x.id===b.id);
+    if(!p)return{error:'missing',status:404};
+    if(p.replies.length>=10)return{error:'closed',status:409};
+    p.replies.push(text);writeDB(l);return{problem:view(p),status:201};
+  }
+  if(b.action==='mine'){
+    const h=await sha(String(b.code||'').trim().toUpperCase()),p=readDB().find(x=>x.h===h);
+    return p?{problem:{...view(p),replies:p.replies}}:{error:'missing',status:404};
+  }
+  return{error:'invalid',status:400};
+}catch(e){return{error:'server',status:500}}};
+const api=async body=>{const r=await local(body);if(r.status&&r.status>=400)throw r.error;return r};
+const fail=e=>t[e==='closed'?'full':e]||t.err;
+const cats=first=>{const s=el('select',{ariaLabel:t.all});if(first)s.append(new Option(first,''));C.forEach(c=>s.append(new Option(t[c],c)));return s};
+const meta=p=>el('div',{className:'meta'},el('span',{className:'tag'},t[p.cat]),el('span',{},`${t.n}: ${p.count}/10`),el('span',{className:'tag'+(p.open?' open':'')},p.open?t.open:t.closed));
+function form(max,ph,label,run,extra){
+  const a=el('textarea',{maxLength:max,minLength:3,required:true,placeholder:ph,ariaLabel:ph}),b=el('button',{className:'p'},label),m=el('div',{role:'status'});
+  return el('form',{className:'in',onsubmit:async e=>{e.preventDefault();b.disabled=true;try{await run(a.value,m)}catch(x){m.textContent=fail(x)}b.disabled=false}},...(extra?[extra]:[]),a,b,m)}
+function card(p){
+  const a=el('article',{},meta(p),el('p',{dir:'auto'},p.text));a.dataset.id=p.id;
+  if(p.open){const b=el('button',{onclick:()=>{b.replaceWith(form(1500,t.rph,t.send,async(text)=>{const r=await api({action:'reply',id:p.id,text});const n=card(r.problem);n.append(el('div',{role:'status'},t.sent));a.replaceWith(n)}))}},t.reply);a.append(b)}
+  return a}
+function draw(){
+  const box=$('#list');if(!box)return;
+  const show=list.filter(p=>!filter||p.cat===filter);
+  const busy=new Map([...box.querySelectorAll('article')].filter(a=>a.querySelector('form,[role=status]')).map(a=>[a.dataset.id,a]));
+  box.replaceChildren(...show.map(p=>busy.get(p.id)||card(p)));if(!show.length)box.append(el('article',{},t.empty))}
+async function load(){if(page!=='feed'||document.hidden)return;try{list=(await api()).problems;draw()}catch(e){if(!list.length&&$('#list'))$('#list').textContent=t.err}}
+async function mine(code,box){
+  const{problem:p}=await api({action:'mine',code});
+  const a=el('article',{className:'in'},meta(p),el('p',{dir:'auto'},p.text),...(p.replies.length?p.replies.map(r=>el('blockquote',{dir:'auto'},r)):[el('div',{},t.none)]),el('div',{className:'code',style:'margin:24px 0 16px'},code),el('button',{onclick:()=>{store('codes',(store('codes')||[]).filter(c=>c!==code));a.remove()}},t.forget));
+  box.querySelector(`[data-c="${p.id}"]`)?.remove();a.dataset.c=p.id;box.prepend(a)}
+function render(){
+  t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.querySelectorAll('.logo').forEach(l=>l.innerHTML=mark+'<span>COOPERA — ANONYMOUS HELP</span>');
+  $('nav').replaceChildren(...['feed','new','mine'].map(k=>el('button',{ariaCurrent:k===page?'page':'false',onclick:()=>location.hash=k},t[k])),el('button',{onclick:()=>{lang=lang==='ar'?'en':'ar';store('lang',lang);render()}},lang==='ar'?'English':'العربية'));
+  $('#foot').textContent=t.foot;
+  if(page==='new'){const s=cats();
+    main.replaceChildren(el('h2',{},t.new),form(1000,t.ph,t.post,async(text)=>{const{code}=await api({action:'post',text,cat:s.value});store('codes',[...(store('codes')||[]),code]);
+      main.replaceChildren(el('h2',{},t.mine),el('article',{className:'in'},el('p',{},t.saved),el('div',{className:'code'},code),el('br'),el('button',{className:'p',onclick:()=>navigator.clipboard.writeText(code)},t.copy)))},s))}
+  else if(page==='mine'){const i=el('input',{placeholder:t.code,ariaLabel:t.code,required:true,dir:'ltr'}),m=el('div',{role:'status'}),box=el('div');
+    main.replaceChildren(el('h2',{},t.mine),el('form',{onsubmit:async e=>{e.preventDefault();m.textContent='';try{await mine(i.value.trim().toUpperCase(),box)}catch(x){m.textContent=fail(x)}}},i,el('button',{className:'p'},t.show),m),box);
+    (store('codes')||[]).forEach(c=>mine(c,box).catch(()=>{}))}
+  else{const s=cats(t.all);s.value=filter;s.onchange=()=>{filter=s.value;draw()};
+    main.replaceChildren(el('h1',{},t.h),el('div',{className:'sub'},t.sub),el('button',{className:'p',onclick:()=>location.hash='new'},t.new),el('h2',{},t.feed),s,el('div',{id:'list',style:'margin-top:24px'}));draw();load()}
+}
+onhashchange=()=>{page=location.hash.slice(1)||'feed';render();scrollTo(0,0)};render();setInterval(load,10000);
+</script></body></html>
